@@ -1,13 +1,10 @@
 # Regenerates neofetch.svg: edit INFO below, then run `python3 neofetch.py`. After pushing, hard-refresh GitHub (Ctrl+Shift+R) to skip its cached copy.
 from html import escape
-import subprocess
+from PIL import Image
 
-# Fedora logo from fastfetch, trimmed of blank lines and common indent
-logo = subprocess.run(["fastfetch", "--logo", "fedora", "--pipe", "-s", "none"],
-                      capture_output=True, text=True).stdout.splitlines()
-logo = [l for l in logo if l.strip()]
-ind = min(len(l) - len(l.lstrip()) for l in logo)
-logo = [l[ind:].rstrip() for l in logo]
+# 40x40 pixel avatar (avatar.png), drawn as one rect per horizontal run of same-colour pixels
+avatar = Image.open("avatar.png").convert("RGB")
+PX = 9  # on-screen size of one avatar pixel
 
 BG, BORDER, FG, DIM = "#0d1117", "#30363d", "#c9d1d9", "#8b949e"
 BLUE, GREEN, AMBER, PINK = "#51a2da", "#7ee787", "#e3b341", "#ff7b72"
@@ -35,20 +32,26 @@ INFO = [
 ]
 
 FS, LH, CW, PAD = 14, 20, 8.4, 24  # font size, line height, approx char width, padding
-info_x = PAD + (max(map(len, logo)) + 5) * CW
+info_x = PAD + avatar.width * PX + 40
 top = PAD + LH * 2  # leave room for the prompt line
-H = top + LH * max(len(logo), len(INFO) + 3) + PAD
-W = 960
+H = top + max(avatar.height * PX, LH * (len(INFO) + 3)) + PAD
+W = 1010
 
 out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
        f'font-family="JetBrains Mono, Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="{FS}">',
        f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="10" fill="{BG}" stroke="{BORDER}"/>',
        f'<text x="{PAD}" y="{PAD + FS}" xml:space="preserve"><tspan fill="{GREEN}">rajath@fedora</tspan>'
        f'<tspan fill="{FG}">:</tspan><tspan fill="{BLUE}">~</tspan><tspan fill="{FG}">$ neofetch</tspan></text>']
-for i, line in enumerate(logo):
-    # like neofetch: the "f" (letters other than c) in white, the bubble in blue
-    spans = "".join(f'<tspan fill="{FG if ch.isalnum() and ch != "c" else BLUE}">{escape(ch)}</tspan>' for ch in line)
-    out.append(f'<text x="{PAD}" y="{top + i*LH + FS}" xml:space="preserve">{spans}</text>')
+out.append(f'<clipPath id="av"><rect x="{PAD}" y="{top}" width="{avatar.width*PX}" height="{avatar.height*PX}" rx="8"/></clipPath>')
+out.append('<g clip-path="url(#av)" shape-rendering="crispEdges">')
+for y in range(avatar.height):
+    x = 0
+    while x < avatar.width:
+        c = avatar.getpixel((x, y)); run = 1
+        while x + run < avatar.width and avatar.getpixel((x + run, y)) == c: run += 1
+        out.append(f'<rect x="{PAD + x*PX}" y="{top + y*PX}" width="{run*PX}" height="{PX}" fill="#{c[0]:02x}{c[1]:02x}{c[2]:02x}"/>')
+        x += run
+out.append("</g>")
 label_w = 11 * CW
 for i, (label, parts) in enumerate(INFO):
     y = top + (i + 1) * LH + FS
