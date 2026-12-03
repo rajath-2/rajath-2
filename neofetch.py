@@ -1,12 +1,10 @@
 # Regenerates neofetch.svg: edit INFO below, then run `python3 neofetch.py`. After pushing, hard-refresh GitHub (Ctrl+Shift+R) to skip its cached copy.
 from html import escape
-import base64
 from PIL import Image
 
-# ink sketch of me (sketch.png, transparent, stored at 2x), embedded so the SVG is self-contained
-sketch = Image.open("sketch.png")
-SW, SH = sketch.width // 2, sketch.height // 2
-SKETCH_B64 = base64.b64encode(open("sketch.png", "rb").read()).decode()
+# 72x72 pixel avatar (avatar.png), drawn as one rect per horizontal run of same-colour pixels
+avatar = Image.open("avatar.png").convert("RGB")
+PX = 5  # on-screen size of one avatar pixel (72px avatar → 360px)
 
 BG, BORDER, FG, DIM = "#0d1117", "#30363d", "#c9d1d9", "#8b949e"
 BLUE, GREEN, AMBER, PINK = "#51a2da", "#7ee787", "#e3b341", "#ff7b72"
@@ -34,17 +32,26 @@ INFO = [
 ]
 
 FS, LH, CW, PAD = 14, 20, 8.4, 24  # font size, line height, approx char width, padding
-info_x = PAD + SW + 50
+info_x = PAD + avatar.width * PX + 40
 top = PAD + LH * 2  # leave room for the prompt line
-H = top + max(SH, LH * (len(INFO) + 3)) + PAD
-W = 950
+H = top + max(avatar.height * PX, LH * (len(INFO) + 3)) + PAD
+W = 1010
 
 out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
        f'font-family="JetBrains Mono, Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="{FS}">',
        f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="10" fill="{BG}" stroke="{BORDER}"/>',
        f'<text x="{PAD}" y="{PAD + FS}" xml:space="preserve"><tspan fill="{GREEN}">rajath@fedora</tspan>'
        f'<tspan fill="{FG}">:</tspan><tspan fill="{BLUE}">~</tspan><tspan fill="{FG}">$ neofetch</tspan></text>']
-out.append(f'<image x="{PAD + 10}" y="{top}" width="{SW}" height="{SH}" href="data:image/png;base64,{SKETCH_B64}"/>')
+out.append(f'<clipPath id="av"><rect x="{PAD}" y="{top}" width="{avatar.width*PX}" height="{avatar.height*PX}" rx="8"/></clipPath>')
+out.append('<g clip-path="url(#av)" shape-rendering="crispEdges">')
+for y in range(avatar.height):
+    x = 0
+    while x < avatar.width:
+        c = avatar.getpixel((x, y)); run = 1
+        while x + run < avatar.width and avatar.getpixel((x + run, y)) == c: run += 1
+        out.append(f'<rect x="{PAD + x*PX}" y="{top + y*PX}" width="{run*PX}" height="{PX}" fill="#{c[0]:02x}{c[1]:02x}{c[2]:02x}"/>')
+        x += run
+out.append("</g>")
 label_w = 11 * CW
 for i, (label, parts) in enumerate(INFO):
     y = top + (i + 1) * LH + FS
