@@ -16,24 +16,29 @@ BLUE, GREEN, AMBER, PINK = "#51a2da", "#7ee787", "#e3b341", "#ff7b72"
 INFO = [
     (None, [("rajath", GREEN), ("@", FG), ("github", GREEN)]),
     (None, [("-" * 13, DIM)]),
-    ("Name",      [("Rajath A", FG)]),
-    ("Studying",  [("B.E. CSE", FG), (" @ ", DIM), ("DSCE", AMBER), (", Bangalore · 2024–28", DIM)]),
+    ("Name",      [("Rajath A", FG), (" · Bangalore, India", DIM)]),
+    ("Studying",  [("B.E. CSE", FG), (" @ ", DIM), ("DSCE", AMBER), (" · 2024–28 · CGPA 8.85", DIM)]),
     ("Interning", [("IISc", AMBER), (" (TANUH)", DIM), (" — medical-imaging ML", FG)]),
     ("",          [("Studio ILIOS", AMBER), (" — health & fitness app dev", FG)]),
-    ("Built",     [("on-device LLM app", FG), (" · ", DIM), ("1st-place hackathon win", AMBER)]),
+    ("Projects",  [("kosh", GREEN), (" on-device LLM budget app", FG)]),
+    ("",          [("DevMatrix", GREEN), (" hackathon, ", FG), ("1st place", AMBER)]),
+    ("",          [("PlantCare AI", GREEN), (" · ", DIM), ("Alumni Connect", GREEN)]),
     ("", []),
-    ("Langs",     [("Python · TypeScript · Java · C++", FG)]),
-    ("ML / AI",   [("PyTorch · CNNs · LangGraph · llama.rn", FG)]),
-    ("Mobile",    [("React Native · Expo", FG)]),
-    ("Web",       [("Next.js · Node · FastAPI · Supabase", FG)]),
+    ("Langs",     [("Python · TypeScript · JavaScript · Java · C++ · SQL", FG)]),
+    ("ML",        [("PyTorch · CNNs · transfer learning · multimodal fusion", FG)]),
+    ("LLMs",      [("llama.rn · Gemma · LangGraph · Groq · RAG", FG)]),
+    ("Mobile",    [("React Native · Expo · WatermelonDB", FG)]),
+    ("Web",       [("Next.js · React · Node/Express · FastAPI", FG)]),
+    ("Data",      [("Supabase · MongoDB", FG)]),
     ("Shell",     [("zsh on Fedora, ", FG), ("GNOME riced by hand", PINK)]),
+    ("Contact",   [("rajath25.a@gmail.com", BLUE)]),
 ]
 
 FS, LH, CW, PAD = 14, 20, 8.4, 24  # font size, line height, approx char width, padding
 info_x = PAD + (max(map(len, logo)) + 5) * CW
 top = PAD + LH * 2  # leave room for the prompt line
 H = top + LH * max(len(logo), len(INFO) + 3) + PAD
-W = 900
+W = 960
 
 out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
        f'font-family="JetBrains Mono, Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="{FS}">',

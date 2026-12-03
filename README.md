@@ -47,17 +47,6 @@ Installable PWA for mentorship and event discovery, on phones and desktops.
 **[charcoal-gnome](https://github.com/rajath-2/charcoal-gnome)**: GNOME 51 themes, an adaptive floating top bar, icons and cursors, plus an offline installer with backups<br>
 **[Ocean-Of-Blues](https://github.com/rajath-2/Ocean-Of-Blues)**: custom CSS theme for Zen browser, 7 stars
 
-### `$ cat stack.txt`
-
-| | |
-|---|---|
-| **Languages** | Python, TypeScript, JavaScript, Java, C, C++, SQL |
-| **ML** | PyTorch, Keras, CNNs, transfer learning (ResNet, VGG), multimodal fusion, calibration, Grad-CAM, scikit-learn, pandas |
-| **LLMs** | on-device (llama.rn, Gemma), LangGraph, Groq, RAG pipelines |
-| **Mobile & web** | React Native, Expo, React, Next.js, Node, Express, FastAPI, PWAs |
-| **Data** | Supabase (Postgres), MongoDB, WatermelonDB |
-| **Tools** | Git, Linux, Bash, Vercel, Android ADB |
-
 ### `$ ./reach-me.sh`
 
 [LinkedIn](https://www.linkedin.com/in/rajath25/) · [rajath25.a@gmail.com](mailto:rajath25.a@gmail.com) · Bangalore, India
