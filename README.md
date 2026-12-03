@@ -1,5 +1,5 @@
 <!-- neofetch.svg is generated: edit neofetch.py, then run `python3 neofetch.py` -->
-<img src="./neofetch.svg" width="100%" alt="neofetch: Rajath Aswatha · B.E. CSE @ DSCE · ML intern at IISc (TANUH) · app dev intern at Studio ILIOS · Python, TypeScript, PyTorch, React Native, Next.js" />
+<img src="./neofetch.svg?v=d2123a3" width="100%" alt="neofetch: Rajath Aswatha · B.E. CSE @ DSCE · ML intern at IISc (TANUH) · app dev intern at Studio ILIOS · Python, TypeScript, PyTorch, React Native, Next.js" />
 
 CS undergrad in Bangalore who builds across the stack: **medical-imaging ML at IISc**, a **health and fitness app** at a startup, and an **Android app that runs an LLM fully on-device**. I like owning a project end to end, from the data model to the last pixel of the theme.
 

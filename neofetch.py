@@ -1,4 +1,4 @@
-# Regenerates neofetch.svg: edit INFO below, then run `python3 neofetch.py`.
+# Regenerates neofetch.svg: edit INFO below, run `python3 neofetch.py`, then bump ?v= in README.md so GitHub drops its cached copy.
 from html import escape
 import subprocess
 
