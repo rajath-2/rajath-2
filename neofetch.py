@@ -2,9 +2,9 @@
 from html import escape
 from PIL import Image
 
-# 40x40 pixel avatar (avatar.png), drawn as one rect per horizontal run of same-colour pixels
+# 72x72 pixel avatar (avatar.png), drawn as one rect per horizontal run of same-colour pixels
 avatar = Image.open("avatar.png").convert("RGB")
-PX = 9  # on-screen size of one avatar pixel
+PX = 5  # on-screen size of one avatar pixel (72px avatar → 360px)
 
 BG, BORDER, FG, DIM = "#0d1117", "#30363d", "#c9d1d9", "#8b949e"
 BLUE, GREEN, AMBER, PINK = "#51a2da", "#7ee787", "#e3b341", "#ff7b72"
