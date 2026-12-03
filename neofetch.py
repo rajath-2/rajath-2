@@ -20,7 +20,7 @@ INFO = [
     ("Studying",  [("B.E. CSE", FG), (" @ ", DIM), ("DSCE", AMBER), (" · 2024–28 · CGPA 8.85", DIM)]),
     ("Interning", [("IISc", AMBER), (" (TANUH)", DIM), (" — medical-imaging ML", FG)]),
     ("",          [("Studio ILIOS", AMBER), (" — health & fitness app dev", FG)]),
-    ("Built",     [("kosh", GREEN), (" on-device LLM budget app", FG)]),
+    ("Projects",  [("kosh", GREEN), (" on-device LLM budget app", FG)]),
     ("",          [("DevMatrix", GREEN), (" hackathon, ", FG), ("1st place", AMBER)]),
     ("",          [("PlantCare AI", GREEN), (" · ", DIM), ("Alumni Connect", GREEN)]),
     ("", []),
