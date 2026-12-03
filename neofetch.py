@@ -40,17 +40,21 @@ H = bottom + LH + FS + PAD  # room for the closing prompt
 W = 1010
 
 # plays once on load: command types out, avatar scans in, rows print, then the cursor blinks
-STYLE = ('<style>.a{opacity:0;animation:on .12s ease-out forwards}@keyframes on{to{opacity:1}}'
-         '.cur{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}'
-         '@media (prefers-reduced-motion:reduce){.a{animation:none;opacity:1}.cur{animation:none}}</style>')
+STYLE = ('<style>.a{opacity:0;fill-opacity:0;animation:on .12s ease-out forwards}'
+         '@keyframes on{to{opacity:1;fill-opacity:1}}@keyframes off{to{opacity:0;fill-opacity:0}}'
+         '@keyframes blink{50%{opacity:0;fill-opacity:0}}'
+         '@media (prefers-reduced-motion:reduce){.a{animation:none!important;opacity:1;fill-opacity:1}}</style>')
 
 out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
        f'font-family="JetBrains Mono, Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="{FS}">',
        STYLE,
        f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="10" fill="{BG}" stroke="{BORDER}"/>']
 
-def a(t):  # attributes that make an element appear t seconds after load
-    return f'class="a" style="animation-delay:{t:.2f}s"'
+def a(t, off=None, blink=False):  # appear at t s after load; optionally blink, and vanish at `off`
+    anims = [f"on .12s ease-out {t:.2f}s forwards"]
+    if blink: anims.append(f"blink 1.1s steps(1) {t:.2f}s infinite")
+    if off: anims.append(f"off .01s {off:.2f}s forwards")
+    return f'class="a" style="animation:{', '.join(anims)}"'
 
 def prompt(y, tail):
     return (f'<text x="{PAD}" y="{y}" xml:space="preserve"><tspan fill="{GREEN}">rajath@fedora</tspan>'
@@ -83,23 +87,29 @@ sy = top + (len(INFO) + 2) * LH
 t_end = 1.3 + len(INFO) * 0.08
 for j, c in enumerate(["#484f58", PINK, GREEN, AMBER, BLUE, "#d2a8ff", "#56d4dd", FG]):
     out.append(f'<rect x="{info_x + j*26}" y="{sy}" width="24" height="14" rx="2" fill="{c}" {a(t_end + j*0.05)}/>')
+# One timeline across the card and the README headers: each header types out only after the
+# previous one finishes, and the cursor "moves down" (old one vanishes as the next starts).
+HEADERS = {"now": "cat now.md", "built": "ls ~/built", "config": "ls ~/.config", "contact": "./reach-me.sh"}
+card_cur = t_end + 0.6
+starts, t = [], card_cur + 0.8
+for cmd in HEADERS.values():
+    starts.append(t); t += 0.3 + len(cmd) * 0.07 + 0.8
+
 # fresh prompt with a blinking block cursor
-out.append(f'<g {a(t_end + 0.6)}>' + prompt(bottom + LH, f'<tspan class="cur" fill="{FG}">█</tspan>') + '</g>')
+out.append(f'<g {a(card_cur)}>' + prompt(bottom + LH, f'<tspan fill="{FG}" {a(card_cur, off=starts[0], blink=True)}>█</tspan>') + '</g>')
 out.append("</svg>")
 open("neofetch.svg", "w").write("\n".join(out))
 
-# section headers for the README: a small terminal line where the command types itself out
-HEADERS = {"now": "cat now.md", "built": "ls ~/built", "config": "ls ~/.config", "contact": "./reach-me.sh"}
 os.makedirs("assets", exist_ok=True)
-for name, cmd in HEADERS.items():
+for k, (name, cmd) in enumerate(HEADERS.items()):
+    S = starts[k]; nxt = starts[k + 1] if k + 1 < len(starts) else None
     hw, hh = int(PAD + (len("rajath@fedora:~$ ") + len(cmd) + 2) * 9 + PAD), 44
-    typed = "".join(f'<tspan fill="{FG}" {a(0.4 + i*0.07)}>{escape(ch)}</tspan>' for i, ch in enumerate(cmd))
-    # cursor must both appear late and blink: wrap so each element runs one animation
-    cur = f'<tspan {a(0.4 + len(cmd)*0.07)}><tspan class="cur" fill="{FG}">█</tspan></tspan>'
+    typed = "".join(f'<tspan fill="{FG}" {a(S + 0.3 + i*0.07)}>{escape(ch)}</tspan>' for i, ch in enumerate(cmd))
+    cur = f'<tspan fill="{FG}" {a(S + 0.3 + len(cmd)*0.07, off=nxt, blink=True)}>█</tspan>'
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{hw}" height="{hh}" viewBox="0 0 {hw} {hh}" '
            f'font-family="JetBrains Mono, Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="15">'
-           + STYLE +
+           + STYLE + f'<g {a(S)}>'
            f'<rect x="0.5" y="0.5" width="{hw-1}" height="{hh-1}" rx="8" fill="{BG}" stroke="{BORDER}"/>'
            f'<text x="{PAD - 8}" y="27" xml:space="preserve"><tspan fill="{GREEN}">rajath@fedora</tspan>'
-           f'<tspan fill="{FG}">:</tspan><tspan fill="{BLUE}">~</tspan><tspan fill="{FG}">$ </tspan>{typed}{cur}</text></svg>')
+           f'<tspan fill="{FG}">:</tspan><tspan fill="{BLUE}">~</tspan><tspan fill="{FG}">$ </tspan>{typed}{cur}</text></g></svg>')
     open(f"assets/{name}.svg", "w").write(svg)
