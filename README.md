@@ -1,73 +1,35 @@
-```text
-rajath@fedora:~$ neofetch
+<!-- neofetch.svg is generated: edit neofetch.py, then run `python3 neofetch.py` -->
+<img src="./neofetch.svg" width="100%" alt="neofetch: Rajath A · B.E. CSE @ DSCE · ML intern at IISc (TANUH) · SWE intern at Studio ILIOS · Python, TypeScript, PyTorch, React Native, Next.js" />
 
-             .',;::::;,'.
-         .';:cccccccccccc:;,.
-      .;cccccccccccccccccccccc;.          rajath@github
-    .:cccccccccccccccccccccccccc:.        -------------
-  .;ccccccccccccc;.:dddl:.;ccccccc;.      Name:      Rajath A
- .:ccccccccccccc;OWMKOOXMWd;ccccccc:.     Studying:  B.E. CSE @ DSCE, Bangalore (2024–28)
-.:ccccccccccccc;KMMc;cc;xMMc;ccccccc:.    Interning: TANUH · IISc  — medical-imaging ML
-,cccccccccccccc;MMM.;cc;;WW:;cccccccc,               Studio ILIOS  — software engineering
-:cccccccccccccc;MMM.;cccccccccccccccc:    Built:     1 on-device LLM app, 1 hackathon win, too many themes
-:ccccccc;oxOOOo;MMM000k.;cccccccccccc:    Shell:     zsh on Fedora + a GNOME desktop I themed myself
-cccccc;0MMKxdd:;MMMkddc.;cccccccccccc;    Langs:     Python · TypeScript · JavaScript · Java · C++ · SQL
-ccccc;XMO';cccc;MMM.;cccccccccccccccc'    ML:        PyTorch · CNNs · transfer learning · multimodal fusion
-ccccc;MMo;ccccc;MMW.;ccccccccccccccc;     LLMs:      llama.rn / Gemma on-device · LangGraph · Groq · RAG
-ccccc;0MNc.ccc.xMMd;ccccccccccccccc;      Mobile:    React Native · Expo · WatermelonDB
-cccccc;dNMWXXXWM0:;cccccccccccccc:,       Web:       Next.js · React · Node/Express · FastAPI · PWAs
-cccccccc;.:odl:.;cccccccccccccc:,.        Data:      Supabase (Postgres) · MongoDB
-ccccccccccccccccccccccccccccc:'.          Tools:     Git · Linux · Bash · Vercel · ADB
-:ccccccccccccccccccccccc:;,..
- ':cccccccccccccccc::;,.
+### `$ cat now.md`
 
-rajath@fedora:~$ cat now.md
-```
+- **IISc (TANUH)**: deep-learning models that estimate clinical biomarkers from medical images
+- **Studio ILIOS**: shipped Google OAuth, now building Razorpay subscriptions
+- **Weekends**: [kosh](https://github.com/rajath-2/kosh), a budget app with no server
 
-- 🧠 **@ IISc (TANUH):** building training and evaluation pipelines for deep-learning models that estimate clinical biomarkers straight from medical images, now multimodal (image + patient metadata).
-- 💳 **@ Studio ILIOS:** shipped Google OAuth across React Native and Express; now wiring up Razorpay subscriptions and webhooks.
-- 📱 **Nights and weekends:** [kosh](https://github.com/rajath-2/kosh), a budget app that never phones home.
+### `$ ls ~/built`
 
-```text
-rajath@fedora:~$ ls ~/built --sort=pride
-```
+**[kosh](https://github.com/rajath-2/kosh)**: bank SMS in, expense ledger out, all on the phone<br>
+Android app that runs **Gemma 3 1B on-device** to parse bank and UPI messages it hasn't seen before. No backend, no account, encrypted backups. MIT, 4 releases.<br>
+<sub>`React Native` `Expo` `TypeScript` `WatermelonDB` `llama.rn`</sub>
 
-### [kosh](https://github.com/rajath-2/kosh) · *your bank SMS → a ledger, without a server ever seeing it*
-Open-source Android app (MIT, 4 releases). It reads bank SMS and UPI notifications and builds a categorised expense ledger **entirely on the phone**: no backend, no account.
-Regex parsers handle the known banks, and a **Gemma 3 1B model running on-device** learns the formats it hasn't seen. It also has receipt OCR for splitting bills, budgets, a biometric lock, and backups encrypted with scrypt + XChaCha20-Poly1305.
+**[DevMatrix](https://github.com/Script-GH/DevMatrix)**: **1st place**, college hackathon<br>
+A CLI checks your environment against the project's dependencies, a dashboard syncs the team, and an **LLM agent generates the fix**.<br>
+<sub>`Next.js` `Supabase` `Groq` `CLI` `VS Code extension`</sub>
 
-`React Native` `Expo` `TypeScript` `WatermelonDB` `llama.rn`
+**[PlantCare AI](https://github.com/rajath-2/PlantCare-AI)**: plant-disease diagnosis from a photo ([live](https://plant-care-ai-theta.vercel.app))<br>
+Upload a leaf, get a **diagnosis and a 7-day care plan**. Also tracks your plants and has a produce marketplace for farmers.<br>
+<sub>`Next.js` `TypeScript` `FastAPI` `MongoDB`</sub>
 
-### [DevMatrix](https://github.com/Script-GH/DevMatrix) · 🏆 *1st place, college hackathon*
-"Works on my machine" as a service, in reverse. A CLI pre-flight-checks your environment against the project's dependencies, a Supabase-backed dashboard syncs changes across the team, and a Groq/Llama 3 agent writes and runs the fix.
+**[DSCE Alumni Connect](https://github.com/AnshulBytes112/DsceAlumniConnect)**: students meet alumni<br>
+Installable PWA for mentorship and events that **works offline**. I built the auth, role-based access and Supabase APIs.<br>
+<sub>`React` `Supabase` `PWA`</sub>
 
-`Next.js` `Supabase` `Groq` `CLI` `VS Code extension`
+### `$ ls ~/.config`
 
-### [DSCE Alumni Connect](https://github.com/AnshulBytes112/DsceAlumniConnect) · *students ↔ alumni, works offline*
-An installable PWA for mentorship and events. I own the auth and role-based access layer and the Supabase APIs, and made the frontend work offline with service workers.
+**[charcoal-gnome](https://github.com/rajath-2/charcoal-gnome)**: GNOME 51 themes, floating top bar, icons, cursors<br>
+**[Ocean-Of-Blues](https://github.com/rajath-2/Ocean-Of-Blues)**: Zen browser theme, 7 stars
 
-`React` `Supabase` `PWA`
-
-### [PlantCare AI](https://github.com/rajath-2/PlantCare-AI) · *photo of a sick plant → diagnosis + 7-day care plan* · [live ↗](https://plant-care-ai-theta.vercel.app)
-Upload a leaf and get an AI diagnosis of the disease and a 7-day care plan for it. Also tracks each plant's health over time and has a marketplace where farmers can list fresh produce.
-
-`Next.js` `TypeScript` `FastAPI` `MongoDB`
-
-```text
-rajath@fedora:~$ ls ~/.config/ricing
-```
-
-| | |
-|---|---|
-| [charcoal-gnome](https://github.com/rajath-2/charcoal-gnome) | Charcoal GNOME 51 themes, an adaptive floating top bar, icons, cursors, and an offline installer with backups |
-| [Ocean-Of-Blues](https://github.com/rajath-2/Ocean-Of-Blues) | A custom CSS theme for Zen browser · ⭐ 7 |
-
-```text
-rajath@fedora:~$ ./reach-me.sh
-```
+### `$ ./reach-me.sh`
 
 [LinkedIn](https://www.linkedin.com/in/rajath25/) · [rajath25.a@gmail.com](mailto:rajath25.a@gmail.com) · Bangalore, India
-
-```text
-rajath@fedora:~$ █
-```

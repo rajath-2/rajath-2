@@ -1,0 +1,59 @@
+# Regenerates neofetch.svg: edit INFO below, then run `python3 neofetch.py`.
+from html import escape
+import subprocess
+
+# Fedora logo from fastfetch, trimmed of blank lines and common indent
+logo = subprocess.run(["fastfetch", "--logo", "fedora", "--pipe", "-s", "none"],
+                      capture_output=True, text=True).stdout.splitlines()
+logo = [l for l in logo if l.strip()]
+ind = min(len(l) - len(l.lstrip()) for l in logo)
+logo = [l[ind:].rstrip() for l in logo]
+
+BG, BORDER, FG, DIM = "#0d1117", "#30363d", "#c9d1d9", "#8b949e"
+BLUE, GREEN, AMBER, PINK = "#51a2da", "#7ee787", "#e3b341", "#ff7b72"
+
+# each row: (label, [(text, color), ...]); label None = header line
+INFO = [
+    (None, [("rajath", GREEN), ("@", FG), ("github", GREEN)]),
+    (None, [("-" * 13, DIM)]),
+    ("Name",      [("Rajath A", FG)]),
+    ("Studying",  [("B.E. CSE", FG), (" @ ", DIM), ("DSCE", AMBER), (", Bangalore · 2024–28", DIM)]),
+    ("Interning", [("IISc", AMBER), (" (TANUH)", DIM), (" — medical-imaging ML", FG)]),
+    ("",          [("Studio ILIOS", AMBER), (" — auth & payments", FG)]),
+    ("Built",     [("on-device LLM app", FG), (" · ", DIM), ("1st-place hackathon win", AMBER)]),
+    ("", []),
+    ("Langs",     [("Python · TypeScript · Java · C++", FG)]),
+    ("ML / AI",   [("PyTorch · CNNs · LangGraph · llama.rn", FG)]),
+    ("Mobile",    [("React Native · Expo", FG)]),
+    ("Web",       [("Next.js · Node · FastAPI · Supabase", FG)]),
+    ("Shell",     [("zsh on Fedora, ", FG), ("GNOME riced by hand", PINK)]),
+]
+
+FS, LH, CW, PAD = 14, 20, 8.4, 24  # font size, line height, approx char width, padding
+info_x = PAD + (max(map(len, logo)) + 5) * CW
+top = PAD + LH * 2  # leave room for the prompt line
+H = top + LH * max(len(logo), len(INFO) + 3) + PAD
+W = 900
+
+out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+       f'font-family="JetBrains Mono, Fira Code, SF Mono, Menlo, Consolas, monospace" font-size="{FS}">',
+       f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" rx="10" fill="{BG}" stroke="{BORDER}"/>',
+       f'<text x="{PAD}" y="{PAD + FS}" xml:space="preserve"><tspan fill="{GREEN}">rajath@fedora</tspan>'
+       f'<tspan fill="{FG}">:</tspan><tspan fill="{BLUE}">~</tspan><tspan fill="{FG}">$ neofetch</tspan></text>']
+for i, line in enumerate(logo):
+    # like neofetch: the "f" (letters other than c) in white, the bubble in blue
+    spans = "".join(f'<tspan fill="{FG if ch.isalnum() and ch != "c" else BLUE}">{escape(ch)}</tspan>' for ch in line)
+    out.append(f'<text x="{PAD}" y="{top + i*LH + FS}" xml:space="preserve">{spans}</text>')
+label_w = 11 * CW
+for i, (label, parts) in enumerate(INFO):
+    y = top + (i + 1) * LH + FS
+    spans = "".join(f'<tspan fill="{c}">{escape(t)}</tspan>' for t, c in parts)
+    if label:
+        out.append(f'<text x="{info_x}" y="{y}" fill="{BLUE}" font-weight="bold">{escape(label)}</text>')
+    out.append(f'<text x="{info_x + (label_w if label is not None else 0)}" y="{y}" xml:space="preserve">{spans}</text>')
+# neofetch-style colour swatches under the info
+sy = top + (len(INFO) + 2) * LH
+for j, c in enumerate(["#484f58", PINK, GREEN, AMBER, BLUE, "#d2a8ff", "#56d4dd", FG]):
+    out.append(f'<rect x="{info_x + j*26}" y="{sy}" width="24" height="14" rx="2" fill="{c}"/>')
+out.append("</svg>")
+open("neofetch.svg", "w").write("\n".join(out))
