@@ -16,11 +16,11 @@ BLUE, GREEN, AMBER, PINK = "#51a2da", "#7ee787", "#e3b341", "#ff7b72"
 INFO = [
     (None, [("rajath", GREEN), ("@", FG), ("github", GREEN)]),
     (None, [("-" * 13, DIM)]),
-    ("Name",      [("Rajath A", FG), (" · Bangalore, India", DIM)]),
+    ("Name",      [("Rajath Aswatha", FG), (" · Bangalore, India", DIM)]),
     ("Studying",  [("B.E. CSE", FG), (" @ ", DIM), ("DSCE", AMBER), (" · 2024–28 · CGPA 8.85", DIM)]),
     ("Interning", [("IISc", AMBER), (" (TANUH)", DIM), (" — medical-imaging ML", FG)]),
     ("",          [("Studio ILIOS", AMBER), (" — health & fitness app dev", FG)]),
-    ("Projects",  [("kosh", GREEN), (" on-device LLM budget app", FG)]),
+    ("Built",     [("kosh", GREEN), (" on-device LLM budget app", FG)]),
     ("",          [("DevMatrix", GREEN), (" hackathon, ", FG), ("1st place", AMBER)]),
     ("",          [("PlantCare AI", GREEN), (" · ", DIM), ("Alumni Connect", GREEN)]),
     ("", []),
