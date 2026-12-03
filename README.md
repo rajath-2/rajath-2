@@ -1,15 +1,15 @@
-<!-- neofetch.svg is generated: edit neofetch.py, then run `python3 neofetch.py` -->
+<!-- neofetch.svg and assets/*.svg are generated: edit neofetch.py, then run `python3 neofetch.py` -->
 <img src="./neofetch.svg" width="100%" alt="neofetch: Rajath Aswatha · B.E. CSE @ DSCE · ML intern at IISc (TANUH) · app dev intern at Studio ILIOS · Python, TypeScript, PyTorch, React Native, Next.js" />
 
 CS undergrad in Bangalore who builds across the stack: **medical-imaging ML at IISc**, a **health and fitness app** at a startup, and an **Android app that runs an LLM fully on-device**. I like owning a project end to end, from the data model to the last pixel of the theme.
 
-### `$ cat now.md`
+<h3><img src="./assets/now.svg" alt="$ cat now.md" height="44" /></h3>
 
 - **IISc (TANUH)**, ML intern: training and evaluating deep-learning models that estimate clinical biomarkers straight from medical images. Lately that means fusing image features with patient metadata, and building a reproducible evaluation layer (multi-seed cross-validation, ensembling, calibration, subgroup error analysis).
 - **Studio ILIOS**, app dev intern: building a health and fitness app in React Native with a Node/Express backend, from sign-in and payments to the features people use every day.
 - **Weekends**: shipping new releases of [kosh](https://github.com/rajath-2/kosh).
 
-### `$ ls ~/built`
+<h3><img src="./assets/built.svg" alt="$ ls ~/built" height="44" /></h3>
 
 **[kosh](https://github.com/rajath-2/kosh)**: bank SMS in, expense ledger out, all on the phone<br>
 Android budget tracker that turns bank SMS and UPI notifications into a categorised ledger. **No backend, no account**: your money data never leaves the device. MIT, 4 releases.
@@ -42,11 +42,11 @@ Installable PWA for mentorship and event discovery, on phones and desktops.
 
 <sub>`React` `Supabase` `PWA`</sub>
 
-### `$ ls ~/.config`
+<h3><img src="./assets/config.svg" alt="$ ls ~/.config" height="44" /></h3>
 
 **[charcoal-gnome](https://github.com/rajath-2/charcoal-gnome)**: GNOME 51 themes, an adaptive floating top bar, icons and cursors, plus an offline installer with backups<br>
 **[Ocean-Of-Blues](https://github.com/rajath-2/Ocean-Of-Blues)**: custom CSS theme for Zen browser, 7 stars
 
-### `$ ./reach-me.sh`
+<h3><img src="./assets/contact.svg" alt="$ ./reach-me.sh" height="44" /></h3>
 
 [LinkedIn](https://www.linkedin.com/in/rajath25/) · [rajath25.a@gmail.com](mailto:rajath25.a@gmail.com) · Bangalore, India
