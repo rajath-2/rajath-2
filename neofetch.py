@@ -19,7 +19,7 @@ INFO = [
     ("Name",      [("Rajath A", FG)]),
     ("Studying",  [("B.E. CSE", FG), (" @ ", DIM), ("DSCE", AMBER), (", Bangalore · 2024–28", DIM)]),
     ("Interning", [("IISc", AMBER), (" (TANUH)", DIM), (" — medical-imaging ML", FG)]),
-    ("",          [("Studio ILIOS", AMBER), (" — auth & payments", FG)]),
+    ("",          [("Studio ILIOS", AMBER), (" — health & fitness app dev", FG)]),
     ("Built",     [("on-device LLM app", FG), (" · ", DIM), ("1st-place hackathon win", AMBER)]),
     ("", []),
     ("Langs",     [("Python · TypeScript · Java · C++", FG)]),

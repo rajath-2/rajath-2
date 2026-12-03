@@ -4,7 +4,7 @@
 ### `$ cat now.md`
 
 - **IISc (TANUH)**: deep-learning models that estimate clinical biomarkers from medical images
-- **Studio ILIOS**: shipped Google OAuth, now building Razorpay subscriptions
+- **Studio ILIOS**: building a health and fitness app, from sign-in and payments to the features users touch
 - **Weekends**: [kosh](https://github.com/rajath-2/kosh), a budget app with no server
 
 ### `$ ls ~/built`
