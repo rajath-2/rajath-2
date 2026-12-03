@@ -1,18 +1,23 @@
 ```text
 rajath@fedora:~$ neofetch
 
-    ████████████            rajath@github
-    ████████████            -------------
-████████████████████        Name:     Rajath A
-████████████████████        OS:       CSE undergrad @ DSCE, Bangalore (2024–28)
-        ████                Host:     TANUH · IISc  — medical-imaging ML intern
-        ████                Kernel:   Studio ILIOS  — software engineering intern
-    ████    ████            Packages: 1 on-device LLM app, 1 hackathon win, too many themes
-    ████    ████            Shell:    zsh on Fedora + a GNOME desktop I themed myself
-    ████████████            ML:       PyTorch · CNNs · multimodal fusion · calibration
-    ████████████            LLMs:     llama.rn / Gemma on-device · LangGraph · Groq
-                            Stack:    TypeScript · React Native · Next.js · Node · Supabase
-                            Langs:    Python · TypeScript · Java · C++ · SQL
+          -:-=--:::-
+       ::888888888888-=         rajath@github
+      88888888888888888:        -------------
+     88888888888888888888       Name:      Rajath A
+    8888888888888888888888      Studying:  B.E. CSE @ DSCE, Bangalore (2024–28)
+    8888888888888888888888      Interning: TANUH · IISc  — medical-imaging ML
+    88888888-==888--888888                 Studio ILIOS  — software engineering
+    8888--=*%%%#++*+:88888      Built:     1 on-device LLM app, 1 hackathon win, too many themes
+     8:-===+*#%#*+==+=888       Shell:     zsh on Fedora + a GNOME desktop I themed myself
+      -+****++#**#****-8        ML:        PyTorch · CNNs · multimodal fusion · calibration
+        ##%#+*%**%%%#*          LLMs:      llama.rn / Gemma on-device · LangGraph · Groq
+        #%%#####*####+          Stack:     TypeScript · React Native · Next.js · Node · Supabase
+       -*#*++*#*++***--         Langs:     Python · TypeScript · Java · C++ · SQL
+     888=+*#######*+=888
+    8888888=++*++=-::888
+  888888-+------=-=+*-8888
+ 888888888*#**#%%####*888888
 
 rajath@fedora:~$ cat now.md
 ```
